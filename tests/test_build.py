@@ -1,3 +1,4 @@
+import re
 import json
 from pathlib import Path
 import shutil
@@ -65,6 +66,11 @@ class BuildTests(unittest.TestCase):
             for year, figures in school["years"].items():
                 self.assertIn("../../#" + urlencode({"school": name, "year": year}), unescape(page))
                 self.assertIn(f'<td>{figures["enrolled"]:,}</td><td>{figures["daily"]:.2f}</td>', page)
+        for html in site.rglob("*.html"):
+            icon = re.search(r'<link rel="icon" type="image/svg\+xml" href="([^"]+)"', html.read_text())
+            self.assertIsNotNone(icon, html)
+            self.assertEqual((html.parent / icon[1]).resolve(), site / "schoolhouse.svg")
+        self.assertTrue((site / "schoolhouse.svg").is_file())
         port = (site / "schools/port-kells/index.html").read_text()
         self.assertNotIn("1889–90", port)
         self.assertIn("annual school expenditure of $640", port)

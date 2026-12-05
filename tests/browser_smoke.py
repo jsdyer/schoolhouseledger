@@ -33,10 +33,15 @@ def main():
                 page.wait_for_function("document.querySelector('#edition').textContent.includes('UTC')")
                 assert "12.85" in page.locator("#comparison").inner_text()
                 page.locator("#first").select_option("Port Kells")
-                page.locator("#year").select_option("1890")
+                page.get_by_role("button", name="1889–90").press("Enter")
+                assert page.locator("#year").input_value() == "1890"
+                assert "No entry" in page.locator("#roll article").first.inner_text()
+                assert page.locator("#roll article").first.locator(".track").count() == 0
                 assert "Port Kells has no entry" in page.locator("#finding").inner_text()
                 assert "—" in page.locator("#comparison").inner_text()
-                page.locator("#year").select_option("1895")
+                page.get_by_role("button", name="1894–95").click()
+                assert page.locator("#roll .track").count() == 4
+                assert "#page=125" in page.locator("#roll a").first.get_attribute("href")
                 assert "12.11" in page.locator("#annual").inner_text()
                 assert "#page=125" in page.locator("#comparison a").first.get_attribute("href")
                 with page.expect_download() as capture:
@@ -45,9 +50,12 @@ def main():
                 assert download.suggested_filename.endswith(".csv")
                 assert len(Path(download.path()).read_text().splitlines()) >= 2
                 page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
+                page.set_viewport_size({"width": 320, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.locator("#year").select_option("1892")
+                assert "10.96" in page.locator("#roll").inner_text()
+                assert "year=1892" in page.url
                 page.get_by_role("link", name="Port Kells", exact=True).click()
                 assert page.get_by_role("heading", name="Port Kells school records").is_visible()
                 page.get_by_role("link", name="1891–92", exact=True).click()

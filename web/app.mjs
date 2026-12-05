@@ -1,5 +1,6 @@
 import {
   byId,
+  element,
   choices,
   number,
   sourceLink,
@@ -21,6 +22,54 @@ try {
     "year",
     data.years.map((y) => [y, schoolYear(y)]),
   );
+  // Keep the select as the narrow-screen control. Both views share the URL.
+  const years = byId("years");
+  for (const year of data.years) {
+    const button = element("button", schoolYear(year));
+    button.type = "button";
+    button.value = year;
+    button.onclick = () => {
+      byId("year").value = year;
+      byId("year").dispatchEvent(new Event("change", {bubbles:true}));
+    };
+    years.append(button);
+  }
+  const roll = byId("roll");
+  function drawRoll(pair, selected, labels, year) {
+    // Use the same zero and upper bound across schools and years.
+    const maximum = Math.max(1, ...pair.flatMap(s =>
+      Object.values(s.years).flatMap(r => [r.enrolled, r.daily])));
+    roll.replaceChildren();
+    selected.forEach((record, i) => {
+      const sheet = element("article");
+      sheet.append(element("h3", labels[i]), element("small", schoolYear(year)));
+      if (!record) {
+        sheet.append(element("p", "No entry for this school year."));
+      } else {
+        for (const [caption, value, key] of [
+          ["Enrolled", record.enrolled, "enrolled"],
+          ["Daily average", record.daily, "daily"],
+        ]) {
+          const line = element("div");
+          line.className = key;
+          line.append(element("span", caption), element("strong", number(value)));
+          const track = element("div"), bar = element("div");
+          track.className = "track";
+          track.setAttribute("aria-hidden", "true");
+          bar.style.width = (100 * value / maximum) + "%";
+          track.append(bar);
+          line.append(track);
+          sheet.append(line);
+        }
+        sheet.append(sourceLink("Report page " + pair[i].printed,
+          data.source + "#page=" + pair[i].page));
+      }
+      roll.append(sheet);
+    });
+    roll.append(element("small", "Both schools use the same scale, from 0 to " +
+      number(maximum) + " pupils, across every year shown."));
+    roll.hidden = false;
+  }
   function readSelection() {
     const params = new URLSearchParams(location.hash.slice(1));
     const first = names.includes(params.get("school")) ? params.get("school") : "Langley, East";
@@ -40,6 +89,9 @@ try {
     const pair = ids.map((k) => data.schools[k]);
     const selected = pair.map((s) => s.years[year]);
     const labels = ids.map((s) => s.replace(", East", " East"));
+    for (const button of years.children)
+      button.setAttribute("aria-pressed", String(Number(button.value) === year));
+    drawRoll(pair, selected, labels, year);
     byId("finding").textContent = selected
       .map((r, i) =>
         r
@@ -92,6 +144,9 @@ try {
         right?.daily ?? "—",
       ]),
     );
+    for (const [i, row] of Array.from(byId("annual").tBodies[0].rows).entries()) {
+      if (data.years[i] === year) row.className = "current";
+    }
     csv = [
       [
         "school",

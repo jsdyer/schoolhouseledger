@@ -7,7 +7,7 @@ Compare historical school enrolment and average daily attendance around Langley 
 ## Try it
 
 <!-- coolcode:guide -->
-In 1894–95 Langley enrolled 32 pupils and averaged 19.79 present each day. Langley East enrolled 23 and averaged 12.85. Earlier attendance tables and the report-year financial figures cover different periods.
+In 1894–95 Langley enrolled 32 pupils and averaged 19.79 present each day. Langley East enrolled 23 and averaged 12.85. Select another year to follow the same two schools. Both charts keep the same scale as you change years. Each chart links to the original report page. Earlier attendance tables and the report-year financial figures cover different periods.
 <!-- /coolcode:guide -->
 
 ## School histories

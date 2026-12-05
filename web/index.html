@@ -4,7 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content="{{DESCRIPTION}}" />
-    <title>Historical Lower Mainland School Records · CoolCode</title>
+    <title>Schoolhouse Ledger · Historic Langley and Surrey school records</title>
+    <link rel="icon" type="image/svg+xml" href="./schoolhouse.svg" />
+    <meta name="theme-color" content="#692038" />
     <link rel="stylesheet" href="./style.css" />
     <script type="module" src="./app.mjs"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
@@ -18,24 +20,27 @@
           ><a href="#sources">Sources &amp; method</a>
         </nav>
         <div class="mast">
+          <span class="district">British Columbia · Public school archives</span>
           <h1>{{TITLE}}</h1>
           <p>
-            Choose two historic schools around Langley and Surrey to compare enrolment,
-            daily attendance and spending. For one school’s history, <a href="./schools/">browse the school records</a>.
+            Compare enrolment, attendance and spending at historic schools in Langley and Surrey. <a href="./schools/">Browse school histories</a>.
           </p>
         </div>
       </div>
     </header>
     <main class="wrap">
       <p id="edition" role="status">Loading the published records…</p>
-      <section>
+      <section class="register">
         <h2>Compare two schools</h2>
         <div class="controls">
           <label>First school<select id="first"></select></label
           ><label>Compare with<select id="second"></select></label
-          ><label>School year<select id="year"></select></label>
+          ><label class="year-select">School year<select id="year"></select></label>
+          <div id="years" role="group" aria-label="School year"></div>
         </div>
+        <div id="roll" hidden></div>
         <div id="finding" class="feature" aria-live="polite"></div>
+        <p class="hint">Enrolment counts everyone registered during the year. Daily attendance averages the number present on a school day. Spending and salary appear only for the report year.</p>
         <div
           class="scroll"
           tabindex="0"
