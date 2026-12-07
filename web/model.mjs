@@ -7,3 +7,10 @@ export function history(a, b, years) {
     right: b.years[year] ?? null,
   }));
 }
+
+export function attendanceValue(record, metric) {
+  if (!record) return null;
+  if (metric === "enrolled" || metric === "daily") return record[metric] ?? null;
+  if (record.daily == null || !(record.enrolled > 0)) return null;
+  return 100 * record.daily / record.enrolled;
+}

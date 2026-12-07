@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="./schoolhouse.svg" />
     <meta name="theme-color" content="#692038" />
     <link rel="stylesheet" href="./style.css" />
-    <script type="module" src="./app.mjs"></script>
+    <script type="module" src="./app.mjs?v=attendance"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/schoolhouseledger/">
 </head>
@@ -30,8 +30,8 @@
     </header>
     <main class="wrap">
       <p id="edition" role="status">Loading the published records…</p>
-      <section class="register">
-        <h2>Compare two schools</h2>
+      <section class="register" id="schools" tabindex="-1">
+        <h2>Compare two schools</h2><p><a href="#attendance">Compare attendance across all years ↓</a></p>
         <div class="controls">
           <label>First school<select id="first"></select></label
           ><label>Compare with<select id="second"></select></label
@@ -53,8 +53,16 @@
           ></table>
         </div>
       </section>
-      <section>
+      <section id="attendance">
         <h2>Attendance over time</h2>
+        <p><a href="#schools">Change schools</a> or select a year below to see its figures and original report pages.</p>
+        <label>Compare across school years<select id="metric">
+          <option value="ratio">Daily average per 100 enrolled</option>
+          <option value="daily">Average pupils present each day</option>
+          <option value="enrolled">Pupils enrolled during the year</option>
+        </select></label>
+        <p class="hint" id="scale"></p>
+        <div id="annual-chart"></div>
         <p>
           The table follows the two schools through the years covered by the
           report. A dash means that school-year has no entry in this edition.

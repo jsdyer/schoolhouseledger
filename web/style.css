@@ -84,3 +84,21 @@ footer { padding-block:2rem }
   .year-select { display:block }
   .track,.track div { print-color-adjust:exact }
 }
+
+#attendance { scroll-margin-top:1rem }
+#attendance select { max-width:28rem }
+#annual-chart { margin:1rem 0 }
+#annual-chart button { display:grid; width:100%; grid-template-columns:6rem minmax(0,1fr); text-align:left; align-items:center; gap:.25rem .8rem; margin:.35rem 0; color:#34282c; font-variant-numeric:tabular-nums }
+#annual-chart button[aria-pressed=true] { border:2px solid var(--wine); background:#ffedc6 }
+#annual-chart b { grid-row:1/3 }
+.year-line { display:grid; grid-template-columns:9rem minmax(0,1fr) 4rem; gap:.45rem; align-items:center; font-size:.93rem }
+.year-line strong { text-align:right }
+.year-line i { height:.95rem; background:repeating-linear-gradient(to right,#e2d7c3 0 1px,#f3ecdf 1px 25%) }
+.year-line em { display:block; height:100%; background:var(--wine) }
+.year-line:last-child em { background:#12636c }
+@media(max-width:630px){
+ #annual-chart button { grid-template-columns:1fr }
+ #annual-chart b { grid-row:auto }
+ .year-line { grid-template-columns:minmax(4rem,1.25fr) minmax(2rem,1fr) 3.5rem; font-size:.86rem; overflow-wrap:anywhere }
+}
+@media print { .year-line em { print-color-adjust:exact } }

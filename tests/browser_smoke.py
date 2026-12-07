@@ -31,15 +31,24 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/schoolhouseledger/")
                 page.wait_for_function("document.querySelector('#edition').textContent.includes('UTC')")
+                assert page.locator('#annual-chart button').count() == 6
+                page.select_option('#metric','daily')
+                assert '12.85' in page.inner_text('#annual-chart')
+                page.locator('#annual-chart button').first.click()
+                assert page.input_value('#year')=='1890' and 'metric=daily' in page.url
+                page.reload()
+                page.wait_for_selector('#annual-chart button')
+                assert page.input_value('#metric')=='daily'
+                page.locator('#annual-chart button').last.click()
                 assert "12.85" in page.locator("#comparison").inner_text()
                 page.locator("#first").select_option("Port Kells")
-                page.get_by_role("button", name="1889–90").press("Enter")
+                page.get_by_role("button", name="1889–90", exact=True).press("Enter")
                 assert page.locator("#year").input_value() == "1890"
                 assert "No entry" in page.locator("#roll article").first.inner_text()
                 assert page.locator("#roll article").first.locator(".track").count() == 0
                 assert "Port Kells has no entry" in page.locator("#finding").inner_text()
                 assert "—" in page.locator("#comparison").inner_text()
-                page.get_by_role("button", name="1894–95").click()
+                page.get_by_role("button", name="1894–95", exact=True).click()
                 assert page.locator("#roll .track").count() == 4
                 assert "#page=125" in page.locator("#roll a").first.get_attribute("href")
                 assert "12.11" in page.locator("#annual").inner_text()

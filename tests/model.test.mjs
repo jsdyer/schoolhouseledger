@@ -26,3 +26,12 @@ test("a missing school-year remains absent when its comparison school has figure
   assert.equal(row.left, null);
   assert.equal(row.right.daily, 15.7);
 });
+
+import {attendanceValue} from "../web/model.mjs";
+test("daily average per hundred uses annual enrolment and preserves gaps", () => {
+  assert.equal(attendanceValue({daily: 12.5, enrolled: 25}, "ratio"), 50);
+  assert.equal(attendanceValue({daily: 0, enrolled: 5}, "ratio"), 0);
+  assert.equal(attendanceValue({daily: 5, enrolled: 0}, "ratio"), null);
+  assert.equal(attendanceValue(null, "enrolled"), null);
+  assert.equal(attendanceValue({daily: 12.5}, "daily"), 12.5);
+});

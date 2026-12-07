@@ -9,7 +9,7 @@ import {
   loadEdition,
   failed,
 } from "./ui.mjs";
-import { history, schoolYear } from "./model.mjs";
+import { history, schoolYear, attendanceValue } from "./model.mjs?v=attendance";
 try {
   const data = await loadEdition("school-year records");
   const names = Object.keys(data.schools).sort();
@@ -75,6 +75,8 @@ try {
     const first = names.includes(params.get("school")) ? params.get("school") : "Langley, East";
     const second = names.includes(params.get("compare")) ? params.get("compare")
       : first === "Langley" ? "Langley, East" : "Langley";
+    const metric = params.get("metric");
+    byId("metric").value = ["daily","enrolled"].includes(metric) ? metric : "ratio";
     const year = Number(params.get("year"));
     byId("first").value = first;
     byId("second").value = second;
@@ -127,6 +129,39 @@ try {
       ],
     );
     const h = history(...pair, data.years);
+    const metric = byId("metric").value;
+    const values = h.map(({left,right}) => [left,right].map(r => attendanceValue(r,metric)));
+    const ratio = metric === "ratio";
+    const top = Math.max(ratio ? 100 : 1, ...values.flat().map(v => Math.ceil(v || 0)));
+    byId("scale").textContent = "Both schools use a scale from 0 to " + number(top) + ". " +
+      (ratio ? "We divide average daily attendance by everyone enrolled during the year and multiply by 100. Pupils could join or leave during the year, so this cannot measure how often an individual missed school. " : "") +
+      "A dash means no figure is available.";
+    byId("annual-chart").replaceChildren(...h.map((entry,i) => {
+      const label = schoolYear(entry.year);
+      const button = element("button");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(year === entry.year));
+      button.append(element("b", "View " + label));
+      values[i].forEach((value,j) => {
+        const line = element("span"), track = element("i");
+        line.className = "year-line";
+        track.setAttribute("aria-hidden", "true");
+        if (value != null) {
+          const bar = element("em");
+          bar.style.width = (100 * value / top) + "%";
+          track.append(bar);
+        }
+        line.append(element("span",labels[j]),track,element("strong",value == null ? "—" : number(value)));
+        button.append(line);
+      });
+      button.onclick = () => {
+        byId("year").value = entry.year;
+        byId("year").dispatchEvent(new Event("change",{bubbles:true}));
+        byId("schools").focus();
+        byId("schools").scrollIntoView();
+      };
+      return button;
+    }));
     table(
       "annual",
       [
@@ -177,6 +212,7 @@ try {
     const params = new URLSearchParams({
       school: byId("first").value, compare: byId("second").value, year: byId("year").value,
     });
+    if (byId("metric").value !== "ratio") params.set("metric",byId("metric").value);
     window.history.replaceState(null, "", "#" + params);
     render();
   });
@@ -187,6 +223,7 @@ try {
     }
   });
   render();
+  if (location.hash === "#attendance") byId("attendance").scrollIntoView();
 } catch {
   failed();
 }
