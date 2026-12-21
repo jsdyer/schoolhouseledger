@@ -32,6 +32,11 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/schoolhouseledger/")
                 page.wait_for_function("document.querySelector('#edition').textContent.includes('UTC')")
                 assert page.locator('#annual-chart button').count() == 6
+                page.locator('#register summary').click()
+                assert page.locator('#roster .entry').count() == 7
+                assert 'Cloverdale' in page.locator('#roster .entry').first.inner_text()
+                page.locator('#back-to-pair').click()
+                assert page.locator('#roll').evaluate('(node) => node === document.activeElement')
                 page.select_option('#metric','daily')
                 assert '12.85' in page.inner_text('#annual-chart')
                 page.locator('#annual-chart button').first.click()

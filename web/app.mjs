@@ -9,10 +9,11 @@ import {
   loadEdition,
   failed,
 } from "./ui.mjs";
-import { history, schoolYear, attendanceValue } from "./model.mjs?v=attendance";
+import { history, schoolYear, attendanceValue, registerRows } from "./model.mjs?v=register";
 try {
   const data = await loadEdition("school-year records");
   const names = Object.keys(data.schools).sort();
+  const registerMetric = byId("register-metric");
   for (const id of ["first", "second"])
     choices(
       id,
@@ -75,6 +76,7 @@ try {
     const first = names.includes(params.get("school")) ? params.get("school") : "Langley, East";
     const second = names.includes(params.get("compare")) ? params.get("compare")
       : first === "Langley" ? "Langley, East" : "Langley";
+    registerMetric.value = params.get("order") === "daily" ? "daily" : "enrolled";
     const metric = params.get("metric");
     byId("metric").value = ["daily","enrolled"].includes(metric) ? metric : "ratio";
     const year = Number(params.get("year"));
@@ -85,6 +87,56 @@ try {
   readSelection();
   let csv;
   const money = (n) => (n == null ? "—" : "$" + number(n));
+  function renderRegister(year, pair) {
+    const rows = registerRows(data.schools, year, registerMetric.value);
+    const recorded = rows.filter(row => row.value != null);
+    const maximum = recorded[0]?.value || 1;
+    const metricLabel = registerMetric.selectedOptions[0].textContent;
+    byId("register-year").textContent = schoolYear(year);
+    byId("register-summary").textContent = metricLabel + " · " + recorded.length +
+      " of " + rows.length + " schools with an entry";
+    byId("roster").replaceChildren(...rows.map(({name,value}) => {
+      const label = name.replace(", East"," East");
+      const item = element("div");
+      item.className = "entry";
+      const bar = element("div");
+      bar.className = "ruling";
+      bar.setAttribute("aria-hidden","true");
+      if (value != null) {
+        const mark = element("span");
+        mark.style.width = 100 * value / maximum + "%";
+        bar.append(mark);
+      }
+      const figures = element("div");
+      figures.append(element("b",label), bar, element("span", value == null ? "No entry" : number(value)));
+      item.append(figures);
+      for (const [i,field] of ["first","second"].entries()) {
+        const title = i ? "Second" : "First";
+        const button = element("button", title);
+        button.type = "button";
+        button.setAttribute("aria-label",title + " school: " + label);
+        button.setAttribute("aria-pressed", String(pair[i] === name));
+        button.onclick = () => {
+          byId(field).value = name;
+          byId(field).dispatchEvent(new Event("change",{bubbles:true}));
+          // Restore focus after replacing the register rows.
+          byId("roster").children[rows.findIndex(r=>r.name===name)].querySelectorAll("button")[i].focus({preventScroll:true});
+        };
+        item.append(button);
+      }
+      return item;
+    }));
+  }
+  byId("view-all").onclick = () => {
+    byId("register").open = true;
+    byId("register").querySelector("summary").focus({preventScroll:true});
+    byId("register").scrollIntoView({block:"start"});
+  };
+  byId("back-to-pair").onclick = () => {
+    byId("register").open = false;
+    roll.focus({preventScroll:true});
+    roll.scrollIntoView({block:"start"});
+  };
   function render() {
     const ids = [byId("first").value, byId("second").value],
       year = +byId("year").value;
@@ -94,6 +146,7 @@ try {
     for (const button of years.children)
       button.setAttribute("aria-pressed", String(Number(button.value) === year));
     drawRoll(pair, selected, labels, year);
+    renderRegister(year, ids);
     byId("finding").textContent = selected
       .map((r, i) =>
         r
@@ -213,6 +266,7 @@ try {
       school: byId("first").value, compare: byId("second").value, year: byId("year").value,
     });
     if (byId("metric").value !== "ratio") params.set("metric",byId("metric").value);
+    if (registerMetric.value === "daily") params.set("order","daily");
     window.history.replaceState(null, "", "#" + params);
     render();
   });
@@ -223,6 +277,7 @@ try {
     }
   });
   render();
+  byId("view-all").hidden = false;
   if (location.hash === "#attendance") byId("attendance").scrollIntoView();
 } catch {
   failed();

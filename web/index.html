@@ -6,9 +6,9 @@
     <meta name="description" content="{{DESCRIPTION}}" />
     <title>Schoolhouse Ledger · Historic Langley and Surrey school records</title>
     <link rel="icon" type="image/svg+xml" href="./schoolhouse.svg" />
-    <meta name="theme-color" content="#692038" />
+    <meta name="theme-color" content="#193d38" />
     <link rel="stylesheet" href="./style.css" />
-    <script type="module" src="./app.mjs?v=attendance"></script>
+    <script type="module" src="./app.mjs?v=register"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/schoolhouseledger/">
 </head>
@@ -20,25 +20,45 @@
           ><a href="#sources">Sources &amp; method</a>
         </nav>
         <div class="mast">
-          <span class="district">British Columbia · Public school archives</span>
+          <span class="district">British Columbia · 1889–1895</span>
           <h1>{{TITLE}}</h1>
           <p>
-            Compare enrolment, attendance and spending at historic schools in Langley and Surrey. <a href="./schools/">Browse school histories</a>.
+            Compare enrolment, attendance and spending at historic schools in Langley and Surrey.
           </p>
+          <div class="bookmarks">
+            <button type="button" id="view-all" aria-controls="register" hidden>Open year register ↓</button>
+            <a href="./schools/">Browse school histories</a>
+          </div>
         </div>
       </div>
     </header>
     <main class="wrap">
-      <p id="edition" role="status">Loading the published records…</p>
       <section class="register" id="schools" tabindex="-1">
-        <h2>Compare two schools</h2><p><a href="#attendance">Compare attendance across all years ↓</a></p>
+        <div class="pair-heading">
+          <h2>Compare two schools</h2>
+          <a href="#attendance">Attendance over time ↓</a>
+        </div>
         <div class="controls">
           <label>First school<select id="first"></select></label
           ><label>Compare with<select id="second"></select></label
           ><label class="year-select">School year<select id="year"></select></label>
           <div id="years" role="group" aria-label="School year"></div>
         </div>
-        <div id="roll" hidden></div>
+        <details id="register">
+          <summary>All schools in <span id="register-year"></span></summary>
+          <div class="register-options">
+            <label>Order schools by<select id="register-metric">
+              <option value="enrolled">Enrolment</option>
+              <option value="daily">Average daily attendance</option>
+            </select></label>
+            <p id="register-guide" class="hint">Choose a school for either column. A missing entry means this report has no record for that year.</p>
+          </div>
+          <p id="register-summary" role="status"></p>
+          <div id="roster"></div>
+          <button type="button" id="back-to-pair">View the two schools ↓</button>
+        </details>
+        <div id="roll" tabindex="-1" hidden></div>
+        <p id="edition" role="status">Loading the published records…</p>
         <div id="finding" class="feature" aria-live="polite"></div>
         <p class="hint">Enrolment counts everyone registered during the year. Daily attendance averages the number present on a school day. Spending and salary appear only for the report year.</p>
         <div

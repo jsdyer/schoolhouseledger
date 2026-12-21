@@ -44,3 +44,9 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+### Compare the schools in one year
+
+Open **All schools** to order the schools in the selected year by enrolment or average daily attendance. Values are displayed from largest to smallest. The bars use the largest recorded figure for that measure and year. Schools without an entry appear at the end and stay selectable. Choose **First** and **Second** to place any two schools in the comparison, then **View the two schools** to see their rolls and source pages. The optional URL parameter `order=daily` in the fragment retains the daily ordering. The time-series metric and CSV are independent of this ordering.
+
+The schoolhouse illustration is decorative and does not depict a specific building.

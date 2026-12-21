@@ -102,3 +102,111 @@ footer { padding-block:2rem }
  .year-line { grid-template-columns:minmax(4rem,1.25fr) minmax(2rem,1fr) 3.5rem; font-size:.86rem; overflow-wrap:anywhere }
 }
 @media print { .year-line em { print-color-adjust:exact } }
+
+/* The report cover and the ruled register are shared with the school histories. */
+:root{--wine:#763924;--gold:#ffdb96;--paper:#fffcf2;--rule:#c8b898;color:#2c3330;background:#f8f1e1}
+body{background-image:repeating-linear-gradient(to bottom,transparent 0 29px,#55786f0b 29px 30px)}
+.wrap{max-width:77rem}
+header{color:var(--paper);border-bottom:6px double #dba854;background-color:#193d38;background-image:linear-gradient(98deg,#102e2b,#234b41)}
+nav{padding-block:.8rem;border-color:#c1d2a444}
+nav a{font-size:.95rem;font-weight:670;color:#fff4db}
+.mast{padding:1.65rem 42% 1.5rem 0;background:url("valley.svg") right center / 40% auto no-repeat}
+.mast h1{letter-spacing:-.057em;font-weight:550;margin:.18em 0 .12em;line-height:1.05;font-size:clamp(2.1rem,4.75vw,4.35rem)}
+.mast p{font-size:clamp(1rem,1.3vw,1.12rem);max-width:55ch;line-height:1.46}
+.district{font:700 .82rem/1.4 ui-monospace,monospace;letter-spacing:.095em}
+#edition{font-size:.86rem;margin-block:.65rem}
+h2{color:#173e38}
+.pair-heading,.register-options{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;justify-content:space-between}
+.pair-heading a{font-weight:650}
+.register{padding-top:.65rem}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.25fr);margin-bottom:.7rem;gap:.85rem}
+.controls label{color:#4e3428}
+select,button{border-color:#a49272;color:#512f1d;border-radius:5px;font-weight:620}
+.controls select{padding-inline:.65rem}
+#years{display:grid;grid-template-columns:repeat(6,1fr)}
+#years button{font-size:clamp(.8rem,1.2vw,.95rem);padding:.25rem;white-space:nowrap}
+#years button[aria-pressed=true]{background:#234c44}
+#register{background:var(--paper);border:1px solid #bca986;border-radius:5px;margin:.65rem 0 1.1rem}
+#register[open]{box-shadow:0 5px 10px #64330d0d;padding-bottom:.8rem}
+#register summary{padding:.7rem .95rem;background:#f3e8cf;font-size:1.05rem;font-weight:680;cursor:pointer;color:#56331f;border-radius:5px}
+#register summary:hover{background:#ffdf98}
+.register-options{padding:.7rem 1rem .1rem}
+.register-options p{max-width:46ch;margin:.5rem 0}
+.register-options label{max-width:23rem}
+#register-summary{margin:.5rem 1rem;font-weight:650;font-size:.9rem;color:#29524a}
+#roster{border-block:1px solid var(--rule);margin:0 1rem}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 5.5rem 5.5rem;gap:.6rem;align-items:center;padding-block:.45rem;font-variant-numeric:tabular-nums}
+.entry+.entry{border-top:1px solid #ddcfb3}
+.entry>div{display:grid;grid-template-columns:minmax(7rem,1.2fr) minmax(0,3fr) 5rem;gap:.5rem;align-items:center}
+.entry>div>span{text-align:right}
+.ruling{background:#e5ddc7;height:.8rem}
+.ruling span{display:block;height:100%;background:#2c695d}
+.entry button[aria-pressed=true]{color:white;background:#7c3522;border-color:#7c3522}
+.entry button+button[aria-pressed=true]{background:#20534b;border-color:#20534b}
+#back-to-pair{margin:.8rem 1rem 0;background:#1a433d;color:white}
+#roll{scroll-margin-top:1rem}
+#roll article{background-color:var(--paper);background-image:repeating-linear-gradient(transparent 0 29px,#8cb2ad22 29px 30px);border-top-width:5px;padding:1rem 1.3rem}
+#roll article+article{border-top-color:#20534b}
+#roll h3{color:#66321f}
+#roll article+article h3{color:#1a463f}
+.track{background-color:#e7ddca;height:.8rem}
+#roll strong{font-size:1.65rem}
+#annual-chart button{border-radius:2px}
+#attendance{padding-block:2rem}
+#school-records+ul{display:flex;flex-wrap:wrap;gap:.4rem 1rem;list-style:none;padding:0}
+@media(max-width:1030px) {
+ .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #years{grid-column:1/-1}
+ .entry>div{grid-template-columns:minmax(0,1.4fr) minmax(0,2fr) 5rem}
+}
+@media(max-width:710px){
+ .mast{padding:1rem 0 .7rem;position:relative;background:none}
+ .mast::after{content:"";position:absolute;right:0;top:2.25rem;width:39%;height:auto;aspect-ratio:500 / 228;background:url("valley.svg") center/contain no-repeat}
+ .mast h1{font-size:clamp(1.7rem,7.5vw,3.1rem);max-width:60%;margin:.28rem 0 .65rem;overflow-wrap:anywhere}
+ .district{font-size:.69rem;letter-spacing:.07em;margin:0}
+ .mast p{margin:.5rem 0;font-size:.99rem}
+ .entry>div{grid-template-columns:1fr auto}
+ .entry .ruling{grid-row:2;grid-column:1/-1;height:.52rem}
+ .entry{grid-template-columns:minmax(0,1fr) 4.1rem 4.2rem;gap:.35rem;font-size:.92rem}
+ .entry button{font-size:.89rem;padding:.3rem}
+ #roll article{padding:.7rem;min-width:0}
+}
+@media(max-width:650px){
+ #years{display:none}
+ .controls{gap:.55rem}
+ .year-select{grid-column:1/-1}
+ .pair-heading{gap:.25rem}
+ .pair-heading a{font-size:.9rem}
+ #roll h3{font-size:1.28rem}
+ #roll strong{font-size:1.3rem}
+ #register summary{padding:.6rem .7rem}
+ .entry>div{grid-column:1/-1;grid-template-columns:1fr auto}
+ .entry{grid-template-columns:1fr 1fr;gap:.45rem;padding-block:.65rem}
+ #edition{font-size:.8rem}
+ .controls select{padding-inline:.36rem}
+ .controls label{font-size:.84rem}
+ .controls{margin-top:.65rem}
+}
+@media(max-width:375px){
+ .controls{grid-template-columns:1fr}
+ .mast::after{top:3rem;width:37%}
+ .mast h1{max-width:63%;font-size:clamp(1.58rem,7.5vw,1.8rem)}
+}
+@media print{
+ .mast{padding:0;background:none}
+ .mast::after,#register:not([open]){display:none}
+ header,nav a,.district{background:white;color:black}
+ #years,.entry button{display:none}
+ .entry{display:block}
+}
+.bookmarks{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1.1rem;margin:.85rem 0;font-weight:650}
+.bookmarks button{background:var(--gold);border-color:var(--gold);color:#1a342e;padding:.55rem .85rem}
+.bookmarks button:hover{background:#fff4ce}
+#edition{max-width:none}
+#register{scroll-margin-top:1rem}
+@media(max-width:710px){
+ .bookmarks{gap:.4rem .85rem;margin:.6rem 0}
+ .bookmarks,.bookmarks button{font-size:.86rem}
+ .bookmarks button{padding:.45rem .5rem}
+}
+@media print{.bookmarks{display:none}}

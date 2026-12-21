@@ -35,3 +35,15 @@ test("daily average per hundred uses annual enrolment and preserves gaps", () =>
   assert.equal(attendanceValue(null, "enrolled"), null);
   assert.equal(attendanceValue({daily: 12.5}, "daily"), 12.5);
 });
+
+import { registerRows } from "../web/model.mjs";
+test("register orders the chosen school year and keeps gaps distinct from zero", () => {
+  const latest = registerRows(edition.schools,1895,"enrolled");
+  assert.equal(latest.length,7);
+  assert.deepEqual(latest[0], {name:"Cloverdale",value:66});
+  const early = registerRows(edition.schools,1890,"daily");
+  assert.equal(early.filter(r=>r.value==null).length,2);
+  assert.equal(early.find(r=>r.name==="Port Kells").value,null);
+  const rows = registerRows({A:{years:{}},B:{years:{1890:{daily:0}}}},1890,"daily");
+  assert.deepEqual(rows,[{name:"B",value:0},{name:"A",value:null}]);
+});
