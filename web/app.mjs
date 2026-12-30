@@ -8,7 +8,8 @@ import {
   downloadCsv,
   loadEdition,
   failed,
-} from "./ui.mjs";
+} from "./ui.mjs?v=desks";
+import { deskGame } from "./desks.mjs";
 import { history, schoolYear, attendanceValue, registerRows } from "./model.mjs?v=register";
 try {
   const data = await loadEdition("school-year records");
@@ -84,6 +85,7 @@ try {
     byId("second").value = second;
     byId("year").value = data.years.includes(year) ? year : data.end;
   }
+  const routeDesk = deskGame(data);
   readSelection();
   let csv;
   const money = (n) => (n == null ? "—" : "$" + number(n));
@@ -262,6 +264,7 @@ try {
   }
   byId("csv").onclick = () => downloadCsv("school-comparison.csv", csv);
   document.querySelector("main").addEventListener("change", () => {
+    byId("desks").hidden = true;
     const params = new URLSearchParams({
       school: byId("first").value, compare: byId("second").value, year: byId("year").value,
     });
@@ -271,12 +274,19 @@ try {
     render();
   });
   window.addEventListener("hashchange", () => {
+    const leavingGame = !byId("desks").hidden;
+    if (routeDesk()) return;
     if (!location.hash || new URLSearchParams(location.hash.slice(1)).has("school")) {
       readSelection();
       render();
+      if (leavingGame && location.hash) {
+        byId("schools").focus({preventScroll:true});
+        byId("schools").scrollIntoView();
+      }
     }
   });
   render();
+  routeDesk();
   byId("view-all").hidden = false;
   if (location.hash === "#attendance") byId("attendance").scrollIntoView();
 } catch {

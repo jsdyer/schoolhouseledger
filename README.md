@@ -2,13 +2,25 @@
 
 Compare historical school enrolment and average daily attendance around Langley and Surrey. The source links open each school’s individual page in the provincial report.
 
-[Open Schoolhouse Ledger](https://coolcode.ca/schoolhouseledger/)
+[Open Schoolhouse Ledger](https://coolcode.ca/schoolhouseledger/) · [Play the spending game](https://coolcode.ca/schoolhouseledger/#desks=1895&view=play)
 
 ## Try it
 
 <!-- coolcode:guide -->
-In 1894–95 Langley enrolled 32 pupils and averaged 19.79 present each day. Langley East enrolled 23 and averaged 12.85. Open Attendance over time to compare the daily average per 100 enrolled, raw attendance or enrolment. Select a year for the original report pages. Annual enrolment includes pupils who joined or left during the year, so the ratio cannot measure individual absences. Earlier attendance tables and the report-year financial figures cover different periods.
+Aldergrove enrolled 26 pupils and Cloverdale enrolled 66. Guess which school spent more in 1894–95, then try Per pupil and compare all seven schools. Open School records to see attendance across years. Enrolment includes anyone who joined or left during the year, so the daily average cannot measure individual absences.
 <!-- /coolcode:guide -->
+
+### Which school spent more?
+
+[Reveal the figures](https://coolcode.ca/schoolhouseledger/#desks=1895&view=answer) from the 1894–95 report. [Aldergrove, printed page 260](https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=70) and [Cloverdale, printed page 274](https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=84) each reported $640 in annual expenditure. All seven schools in this selection reported that amount. Each desk in the illustration represents one enrolment, regardless of how often pupils attended. The buildings are decorative.
+
+Choose **Per pupil** to divide each annual total by the number enrolled that year. We round each quotient to the nearest cent in historical Canadian dollars. This gives $24.62 and $9.70. The report prints $24.61 and $9.69. **All 7 schools** orders the costs per pupil from highest to lowest. Each bar uses the highest value as its full width and opens the school's page in the scan. Switch either school with the menus, copy the comparison link or choose **School records** to continue with the selected pair.
+
+[Compare Port Kells with Cloverdale](https://coolcode.ca/schoolhouseledger/#desks=1895&view=answer&first=Port+Kells&second=Cloverdale&unit=pupil&all=1) to see the spread from 18 to 66 pupils. The spending view reads the same verified edition as the rest of the tool. It includes schools with positive enrolment and recorded annual expenditure for the report year. A missing amount stays separate from a reported zero.
+
+### Explore the attendance records
+
+In 1894–95 Langley enrolled 32 pupils and averaged 19.79 present each day. Langley East enrolled 23 and averaged 12.85. Open Attendance over time to compare the daily average per 100 enrolled, raw attendance or enrolment. Select a year for the original report pages. Annual enrolment includes pupils who joined or left during the year, so the ratio cannot measure individual absences. Earlier attendance tables and the report-year financial figures cover different periods.
 
 ## School histories
 

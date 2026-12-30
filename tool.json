@@ -1,7 +1,7 @@
 {
   "id": "schoolhouseledger",
   "title": "Schoolhouse Ledger",
-  "description": "Compare enrolment, daily attendance and spending in historic Lower Mainland schools.",
+  "description": "Guess which BC school spent more in 1894–95. Compare spending per pupil and explore six years of attendance in Langley and Surrey.",
   "category": "places",
   "tags": [
     "Langley",
@@ -9,7 +9,11 @@
     "public schools",
     "history",
     "attendance",
-    "education"
+    "education",
+    "Aldergrove",
+    "Cloverdale",
+    "school spending",
+    "enrolment"
   ],
   "icon": "map",
   "url": "/schoolhouseledger/",

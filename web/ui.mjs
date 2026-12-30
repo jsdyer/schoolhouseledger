@@ -55,9 +55,14 @@ export const number = (value) =>
     ? "Unreported"
     : value.toLocaleString("en-CA", { maximumFractionDigits: 2 });
 export async function loadEdition(unit) {
-  const response = await fetch("./data/edition.json");
-  if (!response.ok) throw Error("No edition");
-  const data = await response.json();
+  const inline = byId("school-edition")?.textContent;
+  let data;
+  if (inline) data = JSON.parse(inline);
+  else {
+    const response = await fetch("./data/edition.json");
+    if (!response.ok) throw Error("No edition");
+    data = await response.json();
+  }
   byId("edition").textContent =
     number(data.count) +
     " " +

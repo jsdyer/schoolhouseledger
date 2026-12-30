@@ -8,11 +8,66 @@
     <link rel="icon" type="image/svg+xml" href="./schoolhouse.svg" />
     <meta name="theme-color" content="#193d38" />
     <link rel="stylesheet" href="./style.css" />
-    <script type="module" src="./app.mjs?v=register"></script>
+    <link rel="stylesheet" href="./desks.css" />
+    <link rel="modulepreload" href="./desks.mjs" />
+    <link rel="modulepreload" href="./desk-model.mjs" />
+    <link rel="modulepreload" href="./ui.mjs?v=desks" />
+    <script type="module" src="./app.mjs?v=desks"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/schoolhouseledger/">
 </head>
   <body>
+    <script id="school-edition" type="application/json"><!-- edition --></script>
+    <div class="game-entry">
+      <section id="desks" aria-labelledby="desks-title" hidden>
+        <div class="blackboard">
+          <div class="desk-intro">
+            <div class="desk-stamp">British Columbia · 1894–95</div>
+            <h2 id="desks-title" tabindex="-1">Which school spent more?</h2>
+            <p id="desks-result" role="status" aria-atomic="true"></p>
+          </div>
+          <div id="desks-cards">
+            <article>
+              <svg class="desk-school" viewBox="0 0 320 140" aria-hidden="true"><use href="./schools.svg#school"/></svg>
+              <h3></h3>
+              <select aria-label="First school in spending comparison"></select>
+              <div class="desk-count"></div>
+              <div class="desk-pupils" aria-hidden="true"></div>
+              <div class="desk-bill"><strong></strong><span></span></div>
+            </article>
+            <article>
+              <svg class="desk-school" viewBox="0 0 320 140" aria-hidden="true"><use href="./schools.svg#school"/></svg>
+              <h3></h3>
+              <select aria-label="Second school in spending comparison"></select>
+              <div class="desk-count"></div>
+              <div class="desk-pupils" aria-hidden="true"></div>
+              <div class="desk-bill"><strong></strong><span></span></div>
+            </article>
+          </div>
+          <div class="desk-turn">
+            <div id="desks-picks" role="group" aria-label="Which school spent more in total?"></div>
+            <div id="desks-actions" hidden>
+              <button type="button" id="desks-per">Per pupil</button>
+              <button type="button" id="desks-all" aria-controls="desks-board" aria-expanded="false"></button>
+            </div>
+            <p id="desks-guide"></p>
+          </div>
+        </div>
+        <div class="desk-links">
+          <button type="button" id="desks-retry">Play again</button>
+          <button type="button" id="desks-copy">Copy link</button>
+          <a id="desks-register" href="#schools">School records ↓</a>
+        </div>
+        <label id="desks-manual" hidden>Copy this link<input type="text" readonly></label>
+        <div id="desks-board" tabindex="-1" hidden>
+          <h3>Spending per pupil enrolled</h3>
+          <p id="desks-insight"></p>
+          <div id="desks-ranks"></div>
+          <p>Bars compare annual spending per pupil enrolled. Select a school to open its page in the report.</p>
+        </div>
+        <div id="desks-proof"></div>
+      </section>
+    </div>
     <header>
       <div class="wrap">
         <nav>
@@ -26,6 +81,7 @@
             Compare enrolment, attendance and spending at historic schools in Langley and Surrey.
           </p>
           <div class="bookmarks">
+            <a id="desks-open" href="#desks=1895&amp;view=play">26 pupils vs 66. Who spent more? →</a>
             <button type="button" id="view-all" aria-controls="register" hidden>Open year register ↓</button>
             <a href="./schools/">Browse school histories</a>
           </div>

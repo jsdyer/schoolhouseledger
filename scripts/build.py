@@ -63,6 +63,12 @@ def build(root=ROOT):
         page = page.replace("{{SCHOOL_LINKS}}", write_school_pages(stage, tool))
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
+        # Ship the small, verified edition in the initial document. The probe and
+        # the school histories still use the same checked-in data/edition.json.
+        edition = json.loads((stage / "data/edition.json").read_text(encoding="utf-8"))
+        payload = json.dumps(edition, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+        page = page.replace("<!-- edition -->", payload)
         index.write_text(page, encoding="utf-8")
         (stage / ".nojekyll").touch()
         if output.exists():

@@ -16,6 +16,58 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_desks(page, url, screenshots):
+    for width, height in [(320,568), (390,844), (1280,900)]:
+        page.set_viewport_size({"width":width, "height":height})
+        play = url + "#desks=1895&view=play"
+        if width == 320:
+            page.locator("#desks-open").click()
+        else:
+            page.goto(play)
+        page.wait_for_selector("#desks-picks button")
+        assert page.url == play
+        assert page.locator(".desk-school use").first.evaluate("e=>e.getBBox().width>200")
+        assert page.locator(".desk-pupils i").count() == 92
+        assert page.locator(".desk-bill strong").all_inner_texts() == ["$ ?", "$ ?"]
+        picks = page.locator("#desks-picks button")
+        assert picks.all_inner_texts() == ["Aldergrove","Cloverdale","A tie"]
+        assert picks.last.evaluate("b=>b.getBoundingClientRect().bottom<=innerHeight-44")
+        page.screenshot(path=str(screenshots / f"desks-{width}.png"))
+        picks.first.press("Enter")
+        assert "You chose Aldergrove" in page.inner_text("#desks-result")
+        page.locator("#desks-retry").click()
+        picks.last.click()
+        answer = url + "#desks=1895&view=answer"
+        assert page.url == answer
+        assert "Correct! Both spent $640" in page.inner_text("#desks-result")
+        assert page.locator("#desks-per").evaluate("b=>b.getBoundingClientRect().bottom<=innerHeight-44")
+        page.reload()
+        page.wait_for_selector("#desks-per")
+        assert "Both spent $640" in page.inner_text("#desks-result")
+        proof = page.locator("#desks-proof a")
+        assert proof.first.get_attribute("href").endswith("#page=70")
+        assert proof.last.get_attribute("href").endswith("#page=84")
+        page.locator("#desks-per").click()
+        values = page.locator(".desk-bill strong")
+        assert values.all_inner_texts() == ["$24.62","$9.70"]
+        page.locator("#desks-cards select").first.select_option("Port Kells")
+        page.locator("#desks-all").click()
+        page.reload()
+        page.wait_for_selector("#desks-board")
+        assert values.all_inner_texts() == ["$35.56","$9.70"]
+        assert page.locator("#desks-ranks a").count() == 7
+        assert "Port Kells" in page.locator("#desks-ranks a").first.inner_text()
+        assert "18 to 66" in page.inner_text("#desks-insight")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#desks-register").click()
+        page.wait_for_function("location.hash.startsWith('#school=') && document.querySelector('#first').value === 'Port Kells'")
+        assert page.input_value("#second") == "Cloverdale"
+        assert page.input_value("#year") == "1895"
+        assert page.locator("#desks").is_hidden()
+        page.go_back()
+        page.wait_for_selector("#desks-board")
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -76,6 +128,7 @@ def main():
                 page.wait_for_function("document.querySelector('#first').value === 'Port Kells'")
                 assert page.locator("#year").input_value() == "1892"
                 assert "10.96" in page.locator("#finding").inner_text()
+                check_desks(page, f"http://127.0.0.1:{server.server_port}/schoolhouseledger/", screenshots)
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source records, filters, CSV download and mobile layout")
